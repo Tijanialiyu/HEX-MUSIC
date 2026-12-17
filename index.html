@@ -3,18 +3,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0b0b">
-<title>HEX MUSIC | Feel Every Sound</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<title>HEX MUSIC</title>
 
 <style>
 :root {
   --bg:#090909;
-  --panel:#141414;
+  --panel:#151515;
   --gold:#d6ad55;
-  --gold2:#f4d58a;
-  --text:#f5f1e8;
-  --muted:#858585;
+  --gold2:#f5d992;
+  --white:#f5f1e8;
+  --muted:#898989;
 }
 
 * {
@@ -25,26 +25,26 @@
 
 body {
   background:var(--bg);
-  color:var(--text);
+  color:var(--white);
   font-family:Arial,sans-serif;
-  padding-bottom:95px;
+  padding-bottom:100px;
 }
 
 header {
-  padding:22px 6%;
+  padding:19px 6%;
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid #252018;
+  align-items:center;
   position:sticky;
   top:0;
-  background:#090909ed;
   z-index:10;
+  background:#090909f5;
+  border-bottom:1px solid #302719;
   backdrop-filter:blur(12px);
 }
 
 .logo {
-  font-size:25px;
+  font-size:24px;
   font-weight:900;
   letter-spacing:2px;
   color:var(--gold);
@@ -55,8 +55,8 @@ header {
 }
 
 .header-icon {
-  border:1px solid #4a3b20;
   background:#17140e;
+  border:1px solid #4a3b20;
   color:var(--gold);
   padding:10px 13px;
   border-radius:50%;
@@ -64,7 +64,6 @@ header {
 }
 
 main {
-  width:100%;
   max-width:1100px;
   margin:auto;
   padding:25px 6%;
@@ -72,7 +71,7 @@ main {
 
 .screen {
   display:none;
-  animation:appear .25s ease;
+  animation:appear .2s ease;
 }
 
 .screen.active {
@@ -80,18 +79,17 @@ main {
 }
 
 @keyframes appear {
-  from {opacity:0;transform:translateY(8px)}
+  from {opacity:0;transform:translateY(7px)}
   to {opacity:1;transform:translateY(0)}
 }
 
 .welcome {
-  margin-bottom:27px;
+  margin-bottom:25px;
 }
 
 .welcome small {
   color:var(--gold);
   letter-spacing:2px;
-  text-transform:uppercase;
 }
 
 .welcome h1 {
@@ -105,15 +103,11 @@ main {
 }
 
 .hero {
-  background:linear-gradient(115deg,#302410,#17130d 65%,#0e0e0e);
+  background:linear-gradient(120deg,#382a12,#17130d 65%,#101010);
   border:1px solid #67502a;
-  border-radius:19px;
-  padding:30px 25px;
-  min-height:205px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  margin-bottom:35px;
+  border-radius:18px;
+  padding:30px 23px;
+  margin-bottom:32px;
 }
 
 .hero small {
@@ -122,25 +116,23 @@ main {
 }
 
 .hero h2 {
-  font-size:clamp(27px,6vw,38px);
-  margin:13px 0;
+  font-size:clamp(28px,6vw,40px);
+  margin:14px 0;
 }
 
 .hero p {
   color:#c5b99f;
-  line-height:1.5;
-  max-width:400px;
+  line-height:1.6;
 }
 
 .gold-btn {
-  margin-top:20px;
-  width:max-content;
-  border:none;
-  border-radius:7px;
-  padding:12px 20px;
   background:var(--gold);
   color:#100d07;
+  border:0;
+  border-radius:7px;
+  padding:12px 20px;
   font-weight:bold;
+  margin-top:18px;
   cursor:pointer;
 }
 
@@ -148,49 +140,81 @@ main {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:17px;
+  margin:27px 0 17px;
 }
 
 .section-title h2 {
-  font-size:20px;
+  font-size:19px;
 }
 
 .section-title span {
   color:var(--gold);
-  font-size:12px;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.search-box {
+  display:flex;
+  gap:10px;
+  background:#151515;
+  border:1px solid #49391e;
+  border-radius:10px;
+  padding:13px 15px;
+  margin:20px 0;
+}
+
+.search-box span {
+  color:var(--gold);
+  font-size:20px;
+}
+
+.search-box input {
+  background:transparent;
+  border:0;
+  outline:none;
+  color:white;
+  width:100%;
+  font-size:15px;
+}
+
+.search-box input::placeholder {
+  color:#777;
 }
 
 .music-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:17px;
+  gap:15px;
 }
 
 .music-card {
   background:var(--panel);
-  border:1px solid #252525;
-  border-radius:13px;
-  padding:11px;
+  border:1px solid #292929;
+  border-radius:12px;
+  padding:10px;
   cursor:pointer;
   transition:.2s;
 }
 
+.music-card:active {
+  transform:scale(.97);
+}
+
 .music-card:hover {
   border-color:var(--gold);
-  transform:translateY(-3px);
 }
 
 .cover {
   width:100%;
-  aspect-ratio:1/1;
+  aspect-ratio:1;
   border-radius:9px;
   display:flex;
   justify-content:center;
   align-items:center;
-  background:linear-gradient(145deg,#4a3616,#17130c);
-  font-size:42px;
+  font-size:43px;
   color:var(--gold);
-  margin-bottom:12px;
+  margin-bottom:11px;
+  background:linear-gradient(145deg,#59421e,#17130c);
 }
 
 .cover.alt {
@@ -205,34 +229,81 @@ main {
   background:linear-gradient(145deg,#343434,#101010);
 }
 
+.cover.fifth {
+  background:linear-gradient(145deg,#493523,#16100b);
+}
+
+.cover.sixth {
+  background:linear-gradient(145deg,#4a3c29,#171717);
+}
+
 .music-card h3 {
-  font-size:15px;
+  font-size:14px;
   margin-bottom:6px;
 }
 
 .music-card p {
-  color:var(--muted);
   font-size:12px;
+  color:var(--muted);
+}
+
+.music-card .genre {
+  color:var(--gold);
+  font-size:10px;
+  margin-top:7px;
+}
+
+.category-list {
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding:3px 0 12px;
+  scrollbar-width:none;
+}
+
+.category-list::-webkit-scrollbar {
+  display:none;
+}
+
+.category-btn {
+  flex-shrink:0;
+  padding:10px 16px;
+  background:#171717;
+  border:1px solid #333;
+  color:#aaa;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:12px;
+}
+
+.category-btn.active {
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#111;
+  font-weight:bold;
 }
 
 .empty {
   background:var(--panel);
+  border:1px solid #282828;
   padding:25px;
   border-radius:12px;
+  text-align:center;
   color:var(--muted);
   line-height:1.7;
+  grid-column:1/-1;
 }
 
 .page-title {
   font-size:29px;
-  margin-bottom:12px;
   color:var(--gold2);
+  margin-bottom:12px;
 }
 
 .page-description {
   color:var(--muted);
-  margin-bottom:25px;
   line-height:1.6;
+  margin-bottom:20px;
 }
 
 .profile-box {
@@ -256,6 +327,51 @@ main {
   font-weight:bold;
 }
 
+.recent-item {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:12px;
+  background:var(--panel);
+  border-radius:10px;
+  margin-bottom:10px;
+  cursor:pointer;
+  border:1px solid #252525;
+}
+
+.recent-cover {
+  width:48px;
+  height:48px;
+  display:grid;
+  place-items:center;
+  background:#382b16;
+  border-radius:8px;
+  color:var(--gold);
+  font-size:22px;
+}
+
+.recent-info {
+  flex:1;
+}
+
+.recent-info h3 {
+  font-size:14px;
+  margin-bottom:5px;
+}
+
+.recent-info p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer {
+  text-align:center;
+  color:#666;
+  font-size:11px;
+  letter-spacing:1px;
+  padding:30px 10px;
+}
+
 nav {
   position:fixed;
   bottom:0;
@@ -272,7 +388,7 @@ nav {
 
 .nav-btn {
   background:none;
-  border:none;
+  border:0;
   color:#777;
   display:flex;
   flex-direction:column;
@@ -284,19 +400,11 @@ nav {
 }
 
 .nav-btn .symbol {
-  font-size:20px;
+  font-size:21px;
 }
 
 .nav-btn.active {
   color:var(--gold);
-}
-
-footer {
-  text-align:center;
-  padding:30px 10px;
-  color:#666;
-  font-size:11px;
-  letter-spacing:1px;
 }
 
 @media(min-width:650px) {
@@ -307,10 +415,6 @@ footer {
   main {
     padding-top:40px;
   }
-
-  .hero {
-    padding:40px;
-  }
 }
 </style>
 </head>
@@ -319,7 +423,7 @@ footer {
 
 <header>
   <div class="logo">HEX<span>MUSIC</span></div>
-  <button class="header-icon" aria-label="Profile"
+  <button class="header-icon"
     onclick="showPage('profile')">◉</button>
 </header>
 
@@ -348,96 +452,83 @@ footer {
     <span>DISCOVER</span>
   </div>
 
-  <div class="music-grid">
+  <div class="music-grid" id="featuredGrid"></div>
 
-    <div class="music-card">
-      <div class="cover">♫</div>
-      <h3>Golden Rhythm</h3>
-      <p>Featured Artist</p>
-    </div>
-
-    <div class="music-card">
-      <div class="cover alt">♪</div>
-      <h3>Midnight Energy</h3>
-      <p>Featured Artist</p>
-    </div>
-
-    <div class="music-card">
-      <div class="cover third">♬</div>
-      <h3>Street Memories</h3>
-      <p>Featured Artist</p>
-    </div>
-
-    <div class="music-card">
-      <div class="cover fourth">♫</div>
-      <h3>Golden Dreams</h3>
-      <p>Featured Artist</p>
-    </div>
-
+  <div class="section-title">
+    <h2>Recently Played</h2>
+    <span>YOUR HISTORY</span>
   </div>
+
+  <div id="homeRecent"></div>
+
 </section>
 
 <!-- EXPLORE -->
 <section class="screen" id="explore">
-  <h1 class="page-title">Explore</h1>
+
+  <h1 class="page-title">Explore Music</h1>
   <p class="page-description">
-    Discover music from different genres and artists.
-    Your next favourite sound starts here.
+    Find music, explore artists and discover new sounds.
   </p>
 
+  <div class="search-box">
+    <span>⌕</span>
+    <input id="musicSearch"
+      type="search"
+      placeholder="Search songs or artists..."
+      autocomplete="off">
+  </div>
+
   <div class="section-title">
-    <h2>Music Categories</h2>
+    <h2>Categories</h2>
   </div>
 
-  <div class="music-grid">
-    <div class="music-card">
-      <div class="cover">🎧</div>
-      <h3>Afrobeats</h3>
-      <p>African sounds</p>
-    </div>
+  <div class="category-list" id="categoryList"></div>
 
-    <div class="music-card">
-      <div class="cover alt">♫</div>
-      <h3>Hip-Hop</h3>
-      <p>Rap and rhythm</p>
-    </div>
-
-    <div class="music-card">
-      <div class="cover third">♪</div>
-      <h3>R&B</h3>
-      <p>Soulful sounds</p>
-    </div>
-
-    <div class="music-card">
-      <div class="cover fourth">♬</div>
-      <h3>Gospel</h3>
-      <p>Inspirational music</p>
-    </div>
+  <div class="section-title">
+    <h2>Music Collection</h2>
+    <span id="resultCount">0 TRACKS</span>
   </div>
+
+  <div class="music-grid" id="exploreGrid"></div>
+
 </section>
 
 <!-- LIBRARY -->
 <section class="screen" id="library">
+
   <h1 class="page-title">Your Library</h1>
+
   <p class="page-description">
-    Your personal music collection will live here.
+    Your personal music collection and listening history.
   </p>
 
-  <div class="empty">
-    <h2>♫ Your collection awaits.</h2>
-    <p>
-      Playlists, favourite songs, saved albums
-      and downloaded music will appear here.
-    </p>
-    <button class="gold-btn" onclick="showPage('explore')">
-      DISCOVER MUSIC
-    </button>
+  <div class="section-title">
+    <h2>Recently Played</h2>
+    <span>HISTORY</span>
   </div>
+
+  <div id="libraryRecent"></div>
+
+  <div class="section-title">
+    <h2>Your Collection</h2>
+  </div>
+
+  <div class="empty">
+    <h2 style="color:var(--gold)">♫</h2>
+    <p>
+      Your personal playlists and favourite music
+      will appear here as we develop more features.
+    </p>
+  </div>
+
 </section>
 
 <!-- PROFILE -->
 <section class="screen" id="profile">
+
   <h1 class="page-title">Your Profile</h1>
+
   <p class="page-description">
     Your personal space on HEX MUSIC.
   </p>
@@ -445,13 +536,16 @@ footer {
   <div class="profile-box">
     <div class="avatar">H</div>
     <h2>HEX MUSIC MEMBER</h2>
+
     <p style="color:#888;margin-top:9px">
       Your music journey starts here.
     </p>
+
     <p style="color:#d6ad55;margin-top:20px">
       ACCOUNT FEATURES COMING SOON
     </p>
   </div>
+
 </section>
 
 <footer>
@@ -462,29 +556,28 @@ footer {
 
 </main>
 
-<!-- BOTTOM NAVIGATION -->
 <nav>
 
-  <button class="nav-btn active" data-page="home"
-    onclick="showPage('home')">
+  <button class="nav-btn active"
+    data-page="home" onclick="showPage('home')">
     <span class="symbol">⌂</span>
     Home
   </button>
 
-  <button class="nav-btn" data-page="explore"
-    onclick="showPage('explore')">
+  <button class="nav-btn"
+    data-page="explore" onclick="showPage('explore')">
     <span class="symbol">⌕</span>
     Explore
   </button>
 
-  <button class="nav-btn" data-page="library"
-    onclick="showPage('library')">
+  <button class="nav-btn"
+    data-page="library" onclick="showPage('library')">
     <span class="symbol">♫</span>
     Library
   </button>
 
-  <button class="nav-btn" data-page="profile"
-    onclick="showPage('profile')">
+  <button class="nav-btn"
+    data-page="profile" onclick="showPage('profile')">
     <span class="symbol">◉</span>
     Profile
   </button>
@@ -492,36 +585,378 @@ footer {
 </nav>
 
 <script>
+
+/* ==========================
+   HEX MUSIC DATABASE
+========================== */
+
+const music = [
+
+  {
+    id:1,
+    title:"Golden Rhythm",
+    artist:"Featured Artist",
+    genre:"Afrobeats",
+    icon:"♫",
+    cover:""
+  },
+
+  {
+    id:2,
+    title:"Midnight Energy",
+    artist:"Featured Artist",
+    genre:"Hip-Hop",
+    icon:"♪",
+    cover:"alt"
+  },
+
+  {
+    id:3,
+    title:"Street Memories",
+    artist:"Featured Artist",
+    genre:"Afrobeats",
+    icon:"♬",
+    cover:"third"
+  },
+
+  {
+    id:4,
+    title:"Golden Dreams",
+    artist:"Featured Artist",
+    genre:"R&B",
+    icon:"♫",
+    cover:"fourth"
+  },
+
+  {
+    id:5,
+    title:"Silent Journey",
+    artist:"Featured Artist",
+    genre:"Gospel",
+    icon:"♪",
+    cover:"fifth"
+  },
+
+  {
+    id:6,
+    title:"Night Movement",
+    artist:"Featured Artist",
+    genre:"Hip-Hop",
+    icon:"♬",
+    cover:"sixth"
+  },
+
+  {
+    id:7,
+    title:"African Soul",
+    artist:"Featured Artist",
+    genre:"Afrobeats",
+    icon:"♫",
+    cover:"third"
+  },
+
+  {
+    id:8,
+    title:"Deep Feelings",
+    artist:"Featured Artist",
+    genre:"R&B",
+    icon:"♪",
+    cover:"alt"
+  }
+
+];
+
+
+/* ==========================
+   APP STATE
+========================== */
+
+let selectedCategory = "All";
+
+let recentlyPlayed = [];
+
+try {
+  recentlyPlayed =
+    JSON.parse(localStorage.getItem("hex_recent")) || [];
+} catch(error) {
+  recentlyPlayed = [];
+}
+
+
+/* ==========================
+   PAGE NAVIGATION
+========================== */
+
 function showPage(page) {
 
-  document.querySelectorAll('.screen').forEach(screen => {
-    screen.classList.remove('active');
-  });
+  document.querySelectorAll(".screen")
+    .forEach(screen => {
+      screen.classList.remove("active");
+    });
 
-  document.querySelectorAll('.nav-btn').forEach(button => {
-    button.classList.remove('active');
-  });
+  document.querySelectorAll(".nav-btn")
+    .forEach(button => {
+      button.classList.remove("active");
+    });
 
   const target = document.getElementById(page);
 
-  if (!target) return;
+  if(!target) return;
 
-  target.classList.add('active');
+  target.classList.add("active");
 
-  const activeButton =
-    document.querySelector('[data-page="' + page + '"]');
+  const button = document.querySelector(
+    '[data-page="' + page + '"]'
+  );
 
-  if (activeButton) {
-    activeButton.classList.add('active');
-  }
+  if(button) button.classList.add("active");
 
   window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
+    top:0,
+    behavior:"smooth"
   });
+
+  if(page === "library") {
+    renderRecent("libraryRecent");
+  }
 }
+
+
+/* ==========================
+   MUSIC CARD
+========================== */
+
+function createMusicCard(song) {
+
+  return `
+    <div class="music-card"
+      onclick="playMusic(${song.id})">
+
+      <div class="cover ${song.cover}">
+        ${song.icon}
+      </div>
+
+      <h3>${song.title}</h3>
+
+      <p>${song.artist}</p>
+
+      <p class="genre">${song.genre}</p>
+
+    </div>
+  `;
+}
+
+
+/* ==========================
+   FEATURED MUSIC
+========================== */
+
+function renderFeatured() {
+
+  const grid = document.getElementById("featuredGrid");
+
+  grid.innerHTML = music.slice(0,4)
+    .map(createMusicCard)
+    .join("");
+
+}
+
+
+/* ==========================
+   FEATURE 04
+   LIVE MUSIC SEARCH
+========================== */
+
+const searchInput = document.getElementById("musicSearch");
+
+searchInput.addEventListener("input",function() {
+  renderExplore();
+});
+
+
+/* ==========================
+   FEATURE 05
+   MUSIC CATEGORIES
+========================== */
+
+const categories = [
+  "All",
+  "Afrobeats",
+  "Hip-Hop",
+  "R&B",
+  "Gospel"
+];
+
+function renderCategories() {
+
+  const container = document.getElementById("categoryList");
+
+  container.innerHTML = categories.map(category => `
+
+    <button
+      class="category-btn ${selectedCategory === category ? "active" : ""}"
+      onclick="selectCategory('${category}')">
+
+      ${category}
+
+    </button>
+
+  `).join("");
+
+}
+
+
+function selectCategory(category) {
+
+  selectedCategory = category;
+
+  renderCategories();
+  renderExplore();
+
+}
+
+
+function renderExplore() {
+
+  const query = searchInput.value
+    .trim()
+    .toLowerCase();
+
+  const results = music.filter(song => {
+
+    const matchesSearch =
+      song.title.toLowerCase().includes(query) ||
+      song.artist.toLowerCase().includes(query) ||
+      song.genre.toLowerCase().includes(query);
+
+    const matchesCategory =
+      selectedCategory === "All" ||
+      song.genre === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+
+  });
+
+  const grid = document.getElementById("exploreGrid");
+
+  document.getElementById("resultCount").textContent =
+    results.length + " TRACKS";
+
+  if(results.length === 0) {
+
+    grid.innerHTML = `
+      <div class="empty">
+        <h3 style="color:var(--gold)">No music found</h3>
+        <p>Try another song, artist or category.</p>
+      </div>
+    `;
+
+    return;
+  }
+
+  grid.innerHTML = results
+    .map(createMusicCard)
+    .join("");
+
+}
+
+
+/* ==========================
+   FEATURE 06
+   RECENTLY PLAYED
+========================== */
+
+function playMusic(id) {
+
+  const song = music.find(item => item.id === id);
+
+  if(!song) return;
+
+  recentlyPlayed = [
+    id,
+    ...recentlyPlayed.filter(item => item !== id)
+  ].slice(0,10);
+
+  try {
+    localStorage.setItem(
+      "hex_recent",
+      JSON.stringify(recentlyPlayed)
+    );
+  } catch(error) {
+    console.log("Browser storage unavailable.");
+  }
+
+  renderRecent("homeRecent");
+
+  renderRecent("libraryRecent");
+
+  alert(
+    song.title +
+    "\n\nAdded to your recently played history.\n\nAudio playback will be added in a later development stage."
+  );
+
+}
+
+
+function renderRecent(containerId) {
+
+  const container = document.getElementById(containerId);
+
+  if(!container) return;
+
+  const history = recentlyPlayed
+    .map(id => music.find(song => song.id === id))
+    .filter(Boolean);
+
+  if(history.length === 0) {
+
+    container.innerHTML = `
+      <div class="empty">
+        No recently played music yet.
+        <br>
+        Explore the music collection to get started.
+      </div>
+    `;
+
+    return;
+  }
+
+  container.innerHTML = history.map(song => `
+
+    <div class="recent-item"
+      onclick="playMusic(${song.id})">
+
+      <div class="recent-cover">
+        ${song.icon}
+      </div>
+
+      <div class="recent-info">
+        <h3>${song.title}</h3>
+        <p>${song.artist} · ${song.genre}</p>
+      </div>
+
+      <span style="color:var(--gold)">♫</span>
+
+    </div>
+
+  `).join("");
+
+}
+
+
+/* ==========================
+   INITIALIZE HEX MUSIC
+========================== */
+
+renderFeatured();
+
+renderCategories();
+
+renderExplore();
+
+renderRecent("homeRecent");
+
 </script>
 
 </body>
-                           </html>
-                           
+</html>
