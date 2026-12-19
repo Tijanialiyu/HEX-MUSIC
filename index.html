@@ -923,22 +923,36 @@ function showPage(name) {
    LOAD APPROVED MUSIC
 ===================================== */
 
-async function loadMusic() {
-  $("connectionStatus").textContent = "SYNCING...";
 
-  try {
-    const { data, error } = await HEX_DB
-      .from("hex_music_discovery")
-      .select("*")
-      .order("published_at", { ascending:false });
+async function loadMusic(){
+  $("connectionStatus").textContent = "LOADING MUSIC...";
 
-    if (error) throw error;
+  const {data,error} = await HEX_DB
+    .from("hex_music_discovery")
+    .select("*");
 
-    hexTracks = data || [];
+  if(error){
+    console.error("HEX MUSIC DATABASE ERROR:",error);
 
-    renderMusic();
-    $("connectionStatus").textContent = "CONNECTED";
-  } catch (error) {
+    $("connectionStatus").textContent = "DATABASE ERROR";
+    $("homeTracks").innerHTML =
+      "<p>Music loading failed: " +
+      escapeHTML(error.message) + "</p>";
+
+    $("exploreTracks").innerHTML =
+      "<p>Unable to load music.</p>";
+
+    return;
+  }
+
+  hexTracks = data || [];
+
+  renderMusic(hexTracks);
+  renderExplore(hexTracks);
+
+  $("connectionStatus").textContent = "HEX MUSIC ONLINE";
+}
+  catch (error) {
     console.error("Music loading error:", error);
     $("connectionStatus").textContent = "OFFLINE";
     $("homeTracks").innerHTML =
