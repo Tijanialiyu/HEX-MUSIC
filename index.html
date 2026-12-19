@@ -1,1215 +1,2134 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090b12">
-<title>HEX MUSIC</title>
+<meta name="theme-color" content="#080b09">
+<title>HEX MUSIC | Underground Frequency</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
-  --bg:#090b12;
-  --panel:#121724;
-  --lime:#b8ff00;
-  --cyan:#00e5ff;
-  --pink:#ff36b7;
-  --orange:#ff8a00;
-  --white:#f7f9ff;
-  --muted:#929bad;
+:root {
+  --bg:#080b09;
+  --panel:#101713;
+  --panel2:#151e19;
+  --lime:#c6ff00;
+  --cyan:#00f5ff;
+  --pink:#ff36bd;
+  --orange:#ff9200;
+  --white:#f4fff7;
+  --muted:#83918a;
+  --line:rgba(198,255,0,.17);
 }
 
-*{box-sizing:border-box}
-
-body{
+* {
+  box-sizing:border-box;
   margin:0;
+  padding:0;
+}
+
+body {
   background:
-    radial-gradient(circle at 10% 0%,#18251c 0,transparent 35%),
-    radial-gradient(circle at 100% 20%,#21132b 0,transparent 30%),
+    radial-gradient(ellipse at 5% 0%,rgba(198,255,0,.10),transparent 30%),
+    radial-gradient(ellipse at 100% 20%,rgba(0,245,255,.08),transparent 30%),
     var(--bg);
   color:var(--white);
-  font-family:Arial,sans-serif;
+  font-family:Arial,Helvetica,sans-serif;
   min-height:100vh;
   padding-bottom:150px;
 }
 
-button,input{font:inherit}
+button,input,select,textarea {
+  font:inherit;
+}
 
-button{cursor:pointer}
+button {
+  cursor:pointer;
+}
 
-header{
-  padding:20px 18px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
+.topbar {
   position:sticky;
   top:0;
-  z-index:10;
-  background:#090b12eF;
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid #ffffff12;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px 17px;
+  background:rgba(8,11,9,.94);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
 }
 
-.logo{
-  font-size:25px;
+.logo {
+  font-size:23px;
   font-weight:1000;
   letter-spacing:-1.5px;
+  color:var(--lime);
+  text-shadow:0 0 8px var(--lime),0 0 25px rgba(198,255,0,.5);
 }
 
-.logo span{color:var(--lime)}
+.logo small {
+  display:block;
+  color:var(--white);
+  font-size:8px;
+  letter-spacing:4px;
+  margin-top:3px;
+}
 
-.header-tag{
-  font-size:10px;
+.status {
+  font-size:9px;
+  color:var(--lime);
+  border:1px solid var(--lime);
+  padding:7px 10px;
+  border-radius:30px;
+  box-shadow:0 0 12px rgba(198,255,0,.18);
+}
+
+.container {
+  width:min(1100px,100%);
+  margin:auto;
+  padding:18px 15px;
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  min-height:270px;
+  padding:27px 21px;
+  border:1px solid rgba(0,245,255,.3);
+  border-radius:25px;
+  background:
+    linear-gradient(130deg,rgba(198,255,0,.13),transparent 45%),
+    linear-gradient(300deg,rgba(255,54,189,.12),transparent 50%),
+    #101713;
+  box-shadow:0 0 30px rgba(0,245,255,.08);
+}
+
+.hero:after {
+  content:"HEX//FREQUENCY";
+  position:absolute;
+  right:-15px;
+  bottom:20px;
+  font-size:38px;
+  font-weight:1000;
+  color:rgba(255,255,255,.035);
+  transform:rotate(-8deg);
+  pointer-events:none;
+}
+
+.eyebrow {
   color:var(--cyan);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:3px;
+  margin-bottom:18px;
+}
+
+.hero h1 {
+  max-width:540px;
+  font-size:clamp(34px,9vw,62px);
+  line-height:.95;
+  font-weight:1000;
+  letter-spacing:-3px;
+  text-transform:uppercase;
+}
+
+.hero h1 span {
+  color:var(--lime);
+  text-shadow:0 0 20px rgba(198,255,0,.4);
+}
+
+.hero p {
+  max-width:360px;
+  color:#a5b2aa;
+  font-size:12px;
+  line-height:1.7;
+  margin-top:17px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  border:0;
+  border-radius:10px;
+  padding:12px 17px;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+
+.btn-lime {
+  color:#101500;
+  background:var(--lime);
+  box-shadow:0 0 18px rgba(198,255,0,.25);
+}
+
+.btn-outline {
+  background:transparent;
+  color:var(--cyan);
+  border:1px solid var(--cyan);
+}
+
+.section {
+  margin-top:30px;
+}
+
+.section-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.section-head h2 {
+  font-size:17px;
+  font-weight:1000;
+  letter-spacing:-.5px;
+}
+
+.section-head span {
+  color:var(--lime);
+  font-size:9px;
   letter-spacing:2px;
 }
 
-.profile-icon{
-  width:40px;
-  height:40px;
-  border-radius:14px;
-  background:linear-gradient(135deg,var(--lime),var(--cyan));
-  color:#080b10;
-  display:grid;
-  place-items:center;
-  font-weight:900;
-}
-
-main{
-  max-width:1000px;
-  margin:auto;
-  padding:18px;
-}
-
-.hero{
-  padding:25px 20px;
-  border-radius:25px;
-  background:
-    radial-gradient(circle at 90% 20%,#ff36b744,transparent 35%),
-    linear-gradient(135deg,#17231b,#11182a 70%);
-  border:1px solid #b8ff0040;
-  box-shadow:0 0 35px #b8ff0010;
-  margin-bottom:25px;
-}
-
-.hero small{
-  color:var(--lime);
-  font-weight:bold;
-  letter-spacing:3px;
-}
-
-.hero h1{
-  font-size:clamp(32px,8vw,55px);
-  line-height:1;
-  margin:17px 0 10px;
-  font-weight:1000;
-}
-
-.hero h1 span{
-  color:var(--lime);
-  text-shadow:0 0 20px #b8ff0070;
-}
-
-.hero p{
-  color:#c3cad7;
-  line-height:1.6;
-  font-size:14px;
-}
-
-.primary-btn{
-  border:0;
-  border-radius:13px;
-  padding:14px 20px;
-  background:var(--lime);
-  color:#10140a;
-  font-weight:900;
-  box-shadow:0 0 22px #b8ff0040;
-}
-
-.section-title{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin:25px 0 15px;
-}
-
-.section-title h2{
-  font-size:19px;
-  margin:0;
-}
-
-.section-title span{
-  color:var(--cyan);
-  font-size:11px;
-  letter-spacing:1px;
-}
-
-.search-box{
+.searchbox {
   width:100%;
-  padding:15px;
-  border:1px solid #ffffff20;
-  background:#151b28;
-  border-radius:14px;
+  padding:14px;
+  background:#111914;
+  border:1px solid var(--line);
   color:white;
   outline:none;
-  margin:5px 0 15px;
+  border-radius:12px;
+  margin-top:17px;
 }
 
-.search-box:focus{
-  border-color:var(--cyan);
-  box-shadow:0 0 15px #00e5ff20;
+.searchbox:focus {
+  border-color:var(--lime);
+  box-shadow:0 0 14px rgba(198,255,0,.15);
 }
 
-.filters{
+.genre-row {
   display:flex;
-  gap:9px;
+  gap:8px;
   overflow-x:auto;
-  padding:4px 0 12px;
+  padding:12px 0 5px;
+  scrollbar-width:none;
 }
 
-.filter-btn{
-  white-space:nowrap;
-  padding:9px 15px;
+.genre {
+  flex-shrink:0;
+  border:1px solid #29352d;
+  color:#b7c3ba;
+  background:#111914;
   border-radius:30px;
-  background:#171d2a;
-  color:#c5ccda;
-  border:1px solid #ffffff16;
-  font-size:12px;
+  padding:9px 14px;
+  font-size:10px;
 }
 
-.filter-btn.active{
-  background:var(--cyan);
-  color:#061014;
-  border-color:var(--cyan);
+.genre.active {
+  color:#111700;
+  background:var(--lime);
+  border-color:var(--lime);
   font-weight:bold;
 }
 
-.music-grid{
+.music-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:13px;
 }
 
-.music-card{
+.track-card {
   min-width:0;
-  padding:11px;
-  background:linear-gradient(145deg,#1a2030,#111622);
-  border:1px solid #ffffff14;
-  border-radius:17px;
+  overflow:hidden;
+  background:linear-gradient(145deg,#17211a,#0d120f);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;
   transition:.2s;
 }
 
-.music-card:active{transform:scale(.97)}
+.track-card:active {
+  transform:scale(.98);
+}
 
-.cover{
-  height:125px;
-  border-radius:12px;
+.cover {
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  display:block;
+  background:linear-gradient(135deg,#26351a,#10252a,#28142b);
+}
+
+.cover-placeholder {
+  width:100%;
+  aspect-ratio:1;
   display:grid;
   place-items:center;
-  font-size:38px;
-  background:linear-gradient(135deg,#b8ff0030,#00e5ff25,#ff36b730);
-  border:1px solid #ffffff12;
-  margin-bottom:12px;
+  color:var(--lime);
+  font-size:35px;
+  font-weight:1000;
+  background:
+    repeating-linear-gradient(135deg,transparent 0 12px,rgba(198,255,0,.05) 12px 14px),
+    #101a13;
 }
 
-.music-card h3{
-  font-size:14px;
-  margin:0 0 5px;
+.track-info {
+  padding:11px;
+}
+
+.track-info h3 {
+  font-size:13px;
   overflow:hidden;
-  text-overflow:ellipsis;
   white-space:nowrap;
+  text-overflow:ellipsis;
 }
 
-.music-card p{
-  font-size:11px;
+.track-info p {
   color:var(--muted);
-  margin:0 0 12px;
+  font-size:10px;
+  margin-top:5px;
 }
 
-.card-actions{
+.track-stats {
   display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:5px;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:10px;
+  color:#9ba99f;
+  font-size:9px;
 }
 
-.play-card{
-  border:0;
+.track-actions {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:12px;
+}
+
+.play-btn {
   width:35px;
   height:35px;
-  border-radius:12px;
+  border:0;
+  border-radius:50%;
+  color:#101500;
   background:var(--lime);
-  color:#10140a;
-  font-weight:bold;
+  font-size:15px;
+  box-shadow:0 0 13px rgba(198,255,0,.3);
 }
 
-.track-label{
+.small-action {
+  background:transparent;
+  border:0;
   color:var(--cyan);
-  font-size:9px;
-  letter-spacing:1px;
+  font-size:17px;
+  padding:5px;
 }
 
-.empty-state{
-  color:var(--muted);
+.empty-state {
   text-align:center;
+  color:var(--muted);
   padding:30px 10px;
-  grid-column:1/-1;
-  font-size:13px;
-}
-
-.import-panel{
-  background:#151b28;
-  border:1px dashed #b8ff0070;
-  border-radius:18px;
-  padding:20px;
-  margin-top:25px;
-  text-align:center;
-}
-
-.import-panel h3{color:var(--lime)}
-
-.import-panel p{
-  color:var(--muted);
   font-size:12px;
-  line-height:1.6;
+  grid-column:1/-1;
 }
 
-.mini-player{
-  position:fixed;
-  bottom:66px;
-  left:10px;
-  right:10px;
-  z-index:20;
-  background:#171e2bF5;
-  border:1px solid #00e5ff55;
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
   border-radius:17px;
-  padding:12px;
-  box-shadow:0 0 25px #00e5ff18;
+  padding:16px;
+  margin-top:14px;
+}
+
+.panel h3 {
+  font-size:14px;
+  margin-bottom:12px;
+  color:var(--lime);
+}
+
+.field {
+  width:100%;
+  padding:13px;
+  background:#080e0a;
+  color:white;
+  border:1px solid #344238;
+  border-radius:10px;
+  outline:none;
+  margin:6px 0 12px;
+}
+
+.field:focus {
+  border-color:var(--cyan);
+}
+
+.field-label {
+  color:#a8b5ac;
+  font-size:10px;
+}
+
+textarea.field {
+  min-height:85px;
+  resize:vertical;
+}
+
+.page {
   display:none;
 }
 
-.player-top{
+.page.active {
+  display:block;
+}
+
+.bottom-nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:80;
+  display:flex;
+  justify-content:space-around;
+  padding:12px 4px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(8,12,9,.97);
+  border-top:1px solid rgba(198,255,0,.2);
+  backdrop-filter:blur(18px);
+}
+
+.nav-item {
+  flex:1;
+  text-align:center;
+  color:#78857c;
+  background:none;
+  border:0;
+  font-size:9px;
+  font-weight:bold;
+}
+
+.nav-item span {
+  display:block;
+  font-size:19px;
+  margin-bottom:5px;
+}
+
+.nav-item.active {
+  color:var(--lime);
+  text-shadow:0 0 10px rgba(198,255,0,.6);
+}
+
+.player {
+  position:fixed;
+  bottom:67px;
+  left:10px;
+  right:10px;
+  z-index:70;
+  background:rgba(20,29,23,.97);
+  border:1px solid rgba(0,245,255,.35);
+  border-radius:15px;
+  padding:10px;
+  box-shadow:0 0 22px rgba(0,245,255,.10);
+}
+
+.player-top {
   display:flex;
   align-items:center;
   gap:10px;
 }
 
-.player-art{
-  width:43px;
-  height:43px;
-  border-radius:12px;
-  background:linear-gradient(135deg,var(--lime),var(--pink));
-  display:grid;
-  place-items:center;
-  color:#080b10;
+.player-cover {
+  width:42px;
+  height:42px;
+  border-radius:9px;
+  object-fit:cover;
+  background:#26351a;
 }
 
-.player-info{
-  flex:1;
+.player-meta {
   min-width:0;
+  flex:1;
 }
 
-.player-info strong{
+.player-meta strong {
   display:block;
-  font-size:12px;
+  font-size:11px;
   overflow:hidden;
-  white-space:nowrap;
   text-overflow:ellipsis;
+  white-space:nowrap;
 }
 
-.player-info small{
+.player-meta small {
+  display:block;
   color:var(--muted);
-  font-size:10px;
+  font-size:9px;
+  margin-top:4px;
 }
 
-.player-controls{
+.player-controls {
   display:flex;
   align-items:center;
   gap:13px;
 }
 
-.player-controls button{
+.player-controls button {
   border:0;
-  background:transparent;
-  color:white;
+  background:none;
+  color:var(--lime);
   font-size:19px;
 }
 
-.player-controls .main-play{
-  background:var(--lime);
-  color:#10140a;
-  width:38px;
-  height:38px;
-  border-radius:13px;
-  font-size:17px;
-}
-
-.progress{
+.progress {
   width:100%;
-  accent-color:var(--lime);
+  height:4px;
   margin-top:10px;
+  accent-color:var(--lime);
 }
 
-.player-bottom{
+.player-time {
   display:flex;
-  align-items:center;
-  gap:8px;
+  justify-content:space-between;
+  color:#829087;
+  font-size:8px;
+  margin-top:4px;
 }
 
-.player-bottom span{
+.stat-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.stat-box {
+  background:#111a14;
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+}
+
+.stat-box strong {
+  display:block;
+  font-size:23px;
+  color:var(--lime);
+}
+
+.stat-box small {
   color:var(--muted);
   font-size:9px;
 }
 
-.volume{
-  width:65px;
-  accent-color:var(--cyan);
-}
-
-.bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  height:65px;
-  z-index:30;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  background:#0e131df5;
-  border-top:1px solid #ffffff15;
-  backdrop-filter:blur(15px);
-}
-
-.nav-btn{
-  border:0;
-  background:transparent;
-  color:#8993a6;
-  font-size:10px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-}
-
-.nav-btn b{font-size:19px}
-
-.nav-btn.active{color:var(--lime)}
-
-.page{display:none}
-.page.active{display:block}
-
-.library-item{
+.chart-row {
   display:flex;
   align-items:center;
   gap:12px;
-  background:#151b28;
-  border-radius:13px;
-  padding:12px;
-  margin-bottom:9px;
+  padding:12px 0;
+  border-bottom:1px solid #263129;
 }
 
-.library-item .details{flex:1;min-width:0}
-.library-item strong{
+.chart-rank {
+  color:var(--lime);
+  font-size:18px;
+  font-weight:1000;
+  width:25px;
+}
+
+.chart-detail {
+  flex:1;
+  min-width:0;
+}
+
+.chart-detail strong {
   display:block;
-  font-size:13px;
-  overflow:hidden;
-  white-space:nowrap;
-  text-overflow:ellipsis;
-}
-.library-item small{color:var(--muted);font-size:10px}
-
-.delete-btn{
-  color:#ff648f;
-  border:0;
-  background:#ff648f18;
-  padding:9px;
-  border-radius:9px;
+  font-size:12px;
 }
 
-@media(min-width:650px){
-  .music-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .cover{height:155px}
+.chart-detail small {
+  color:var(--muted);
+  font-size:9px;
+}
+
+.notice {
+  color:#9ca9a0;
+  font-size:10px;
+  line-height:1.6;
+  margin-top:12px;
+}
+
+.hidden {
+  display:none !important;
+}
+
+@media(min-width:700px) {
+  .music-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  .container {
+    padding:25px;
+  }
+  .hero {
+    padding:45px;
+  }
+}
+
+@media(max-width:360px) {
+  .music-grid {
+    gap:8px;
+  }
+  .track-info {
+    padding:8px;
+  }
+  .track-info h3 {
+    font-size:11px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div>
-    <div class="logo">HEX<span>MUSIC</span></div>
-    <div class="header-tag">SOUND WITHOUT LIMITS</div>
+<header class="topbar">
+  <div class="logo">
+    HEX MUSIC
+    <small>UNDERGROUND FREQUENCY</small>
   </div>
-  <div class="profile-icon">H</div>
+  <div class="status" id="connectionStatus">CONNECTING...</div>
 </header>
 
-<main>
+<main class="container">
 
+<!-- HOME -->
 <section class="page active" id="homePage">
-
-<div class="hero">
-  <small>WELCOME TO THE NEW SOUND</small>
-  <h1>FEEL THE<br><span>FREQUENCY.</span></h1>
-  <p>Your music. Your library. Your universe. All in one place.</p>
-  <button class="primary-btn" onclick="showPage('explore')">
-    EXPLORE MUSIC ↗
-  </button>
-</div>
-
-<div class="section-title">
-  <h2>Recently Played</h2>
-  <span>YOUR HISTORY</span>
-</div>
-<div id="recentList" class="music-grid">
-  <div class="empty-state">Your recently played tracks will appear here.</div>
-</div>
-
-<div class="section-title">
-  <h2>Your Music Library</h2>
-  <span id="libraryCount">0 TRACKS</span>
-</div>
-<div id="homeLibrary" class="music-grid">
-  <div class="empty-state">Import your first MP3 to begin.</div>
-</div>
-
-</section>
-
-<section class="page" id="explorePage">
-
-<div class="section-title">
-  <h2>Explore Sounds</h2>
-  <span>DISCOVER</span>
-</div>
-
-<input class="search-box" id="searchInput"
-placeholder="Search your music..." oninput="renderMusic()">
-
-<div class="filters">
-  <button class="filter-btn active" onclick="setFilter('All',this)">All</button>
-  <button class="filter-btn" onclick="setFilter('Afrobeats',this)">Afrobeats</button>
-  <button class="filter-btn" onclick="setFilter('Hip-Hop',this)">Hip-Hop</button>
-  <button class="filter-btn" onclick="setFilter('R&B',this)">R&B</button>
-  <button class="filter-btn" onclick="setFilter('Gospel',this)">Gospel</button>
-  <button class="filter-btn" onclick="setFilter('Other',this)">Other</button>
-</div>
-
-<div id="musicGrid" class="music-grid">
-  <div class="empty-state">Your imported music will appear here.</div>
-</div>
-
-<div class="import-panel">
-  <h3>＋ ADD YOUR MUSIC</h3>
-  <p>Import audio files from your Android device. Your tracks will be saved locally in this browser.</p>
-  <button class="primary-btn" onclick="document.getElementById('musicFiles').click()">
-    IMPORT MP3 MUSIC
-  </button>
-  <input type="file" id="musicFiles" accept="audio/*,.mp3" multiple hidden>
-</div>
-
-</section>
-
-<section class="page" id="libraryPage">
-  <div class="section-title">
-    <h2>My Collection</h2>
-    <span id="libraryCount2">0 TRACKS</span>
-  </div>
-  <div id="libraryList"></div>
-</section>
-
-<section class="page" id="profilePage">
   <div class="hero">
-    <small>HEX MUSIC PROFILE</small>
-    <h1>YOUR<br><span>SOUND.</span></h1>
-    <p>A personal music space powered by your own collection.</p>
+    <div class="eyebrow">/// THE SOUND UNDERGROUND</div>
+    <h1>BREAK THE<br><span>NOISE.</span></h1>
+    <p>
+      Discover independent sounds, explore underground artists
+      and experience music without boundaries.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-lime" onclick="showPage('explore')">
+        EXPLORE MUSIC ↗
+      </button>
+      <button class="btn btn-outline" onclick="showPage('charts')">
+        HEX CHARTS
+      </button>
+    </div>
   </div>
-  <div class="section-title"><h2>Storage</h2></div>
-  <div class="import-panel">
-    <h3 id="storageStatus">LOCAL LIBRARY</h3>
-    <p>Your imported tracks are stored in this browser using IndexedDB.</p>
+
+  <input
+    class="searchbox"
+    id="homeSearch"
+    placeholder="⌕ Search tracks, artists or genres..."
+    oninput="searchTracks(this.value)"
+  >
+
+  <div class="section">
+    <div class="section-head">
+      <h2>FREQUENCY PICKS</h2>
+      <span>/// DISCOVER</span>
+    </div>
+    <div class="music-grid" id="homeTracks">
+      <div class="empty-state">Loading the frequency...</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-head">
+      <h2>YOUR LOCAL MUSIC</h2>
+      <span>/// DEVICE LIBRARY</span>
+    </div>
+    <button class="btn btn-outline" onclick="document.getElementById('localFiles').click()">
+      + IMPORT MP3 FILES
+    </button>
+    <input type="file" id="localFiles" accept="audio/*" multiple hidden>
+    <div class="music-grid" id="localTracks" style="margin-top:13px"></div>
   </div>
 </section>
-<!-- MINI PLAYER -->
-<div class="mini-player" id="miniPlayer">
-  <div class="player-top">
-    <div class="player-art">♫</div>
 
-    <div class="player-info">
-      <strong id="playerTitle">No music playing</strong>
-      <small id="playerArtist">HEX MUSIC PLAYER</small>
+<!-- EXPLORE -->
+<section class="page" id="explorePage">
+  <div class="section-head">
+    <h2>EXPLORE THE UNDERGROUND</h2>
+    <span>/// ALL SOUNDS</span>
+  </div>
+
+  <input
+    class="searchbox"
+    id="exploreSearch"
+    placeholder="Search music..."
+    oninput="searchTracks(this.value)"
+  >
+
+  <div class="genre-row" id="genreFilters">
+    <button class="genre active" onclick="filterGenre('All',this)">All</button>
+    <button class="genre" onclick="filterGenre('Afrobeats',this)">Afrobeats</button>
+    <button class="genre" onclick="filterGenre('Hip-Hop',this)">Hip-Hop</button>
+    <button class="genre" onclick="filterGenre('R&B',this)">R&B</button>
+    <button class="genre" onclick="filterGenre('Gospel',this)">Gospel</button>
+    <button class="genre" onclick="filterGenre('Amapiano',this)">Amapiano</button>
+    <button class="genre" onclick="filterGenre('Fuji',this)">Fuji</button>
+    <button class="genre" onclick="filterGenre('Reggae',this)">Reggae</button>
+    <button class="genre" onclick="filterGenre('Other',this)">Other</button>
+  </div>
+
+  <div class="music-grid" id="exploreTracks">
+    <div class="empty-state">Loading approved releases...</div>
+  </div>
+</section>
+
+<!-- CHARTS -->
+<section class="page" id="chartsPage">
+  <div class="section-head">
+    <h2>HEX MUSIC CHARTS</h2>
+    <span>/// RANKINGS</span>
+  </div>
+
+  <div class="genre-row">
+    <button class="genre active" onclick="loadChart('top',this)">TOP 50</button>
+    <button class="genre" onclick="loadChart('trending',this)">TRENDING</button>
+    <button class="genre" onclick="loadChart('downloads',this)">DOWNLOADS</button>
+    <button class="genre" onclick="loadChart('likes',this)">MOST LIKED</button>
+    <button class="genre" onclick="loadChart('new',this)">NEW RELEASES</button>
+  </div>
+
+  <div class="panel">
+    <h3 id="chartTitle">HEX TOP 50</h3>
+    <div id="chartList">
+      <div class="empty-state">Chart loading...</div>
     </div>
+  </div>
+</section>
 
+<!-- PLAYLISTS -->
+<section class="page" id="playlistsPage">
+  <div class="section-head">
+    <h2>YOUR SOUND COLLECTION</h2>
+    <span>/// PLAYLISTS</span>
+  </div>
+
+  <div class="panel">
+    <h3>CREATE PLAYLIST</h3>
+    <label class="field-label">Playlist name</label>
+    <input class="field" id="playlistName" placeholder="My underground collection">
+    <label class="field-label">Description</label>
+    <textarea class="field" id="playlistDescription" placeholder="Describe your playlist"></textarea>
+    <button class="btn btn-lime" onclick="createPlaylist()">CREATE PLAYLIST</button>
+    <p class="notice">Playlist creation requires an authenticated account.</p>
+  </div>
+
+  <div id="playlistList"></div>
+</section>
+
+<!-- PROFILE -->
+<section class="page" id="profilePage">
+  <div class="section-head">
+    <h2>IDENTITY TERMINAL</h2>
+    <span>/// ACCOUNT</span>
+  </div>
+
+  <div class="panel" id="authPanel">
+    <h3>ARTIST / FOUNDER ACCESS</h3>
+    <label class="field-label">Email</label>
+    <input class="field" id="loginEmail" type="email" placeholder="Your email">
+    <label class="field-label">Password</label>
+    <input class="field" id="loginPassword" type="password" placeholder="Your password">
+    <button class="btn btn-lime" onclick="signIn()">SIGN IN</button>
+    <p class="notice">HEX MUSIC does not offer public account registration. Artist access is invitation-only.</p>
+    <p id="authMessage" class="notice"></p>
+  </div>
+
+  <div class="panel hidden" id="accountPanel">
+    <h3 id="accountName">ACCOUNT CONNECTED</h3>
+    <p id="accountRole" class="notice"></p>
+    <button class="btn btn-outline" onclick="signOut()">SIGN OUT</button>
+  </div>
+
+  <div class="panel hidden" id="artistPanel">
+    <h3>ARTIST CONTROL ROOM</h3>
+    <label class="field-label">Track title</label>
+    <input class="field" id="uploadTitle" placeholder="Track title">
+    <label class="field-label">Genre</label>
+    <select class="field" id="uploadGenre">
+      <option>Afrobeats</option>
+      <option>Hip-Hop</option>
+      <option>R&B</option>
+      <option>Gospel</option>
+      <option>Amapiano</option>
+      <option>Fuji</option>
+      <option>Reggae</option>
+      <option>Other</option>
+    </select>
+    <label class="field-label">Audio file</label>
+    <input class="field" id="uploadAudio" type="file" accept="audio/*">
+    <label class="field-label">Cover image</label>
+    <input class="field" id="uploadCover" type="file" accept="image/*">
+    <button class="btn btn-lime" onclick="uploadTrack()">SUBMIT RELEASE</button>
+    <div id="artistUploads"></div>
+  </div>
+
+  <div class="panel hidden" id="founderPanel">
+    <h3>FOUNDER COMMAND CENTRE</h3>
+    <div class="stat-grid" id="founderStats"></div>
+    <div class="section">
+      <h3>ARTIST REQUESTS</h3>
+      <div id="artistRequests"></div>
+    </div>
+    <div class="section">
+      <h3>MUSIC APPROVAL QUEUE</h3>
+      <div id="approvalQueue"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- MINI PLAYER -->
+<div class="player" id="miniPlayer">
+  <div class="player-top">
+    <img class="player-cover" id="playerCover" alt="">
+    <div class="player-meta">
+      <strong id="playerTitle">HEX MUSIC PLAYER</strong>
+      <small id="playerArtist">Choose a track to begin</small>
+    </div>
     <div class="player-controls">
       <button onclick="previousTrack()">⏮</button>
-      <button class="main-play" id="playPauseBtn" onclick="togglePlay()">▶</button>
+      <button id="mainPlayButton" onclick="togglePlayback()">▶</button>
       <button onclick="nextTrack()">⏭</button>
     </div>
   </div>
-
-  <input type="range" class="progress" id="progressBar"
-    min="0" max="100" value="0" step="0.1">
-
-  <div class="player-bottom">
+  <input class="progress" id="progressBar" type="range" min="0" max="100" value="0">
+  <div class="player-time">
     <span id="currentTime">0:00</span>
-    <span style="flex:1"></span>
-    <span id="duration">0:00</span>
-    <span>VOL</span>
-    <input class="volume" id="volumeBar" type="range"
-      min="0" max="1" step="0.01" value="0.8">
+    <span id="durationTime">0:00</span>
   </div>
 </div>
 
-<!-- BOTTOM NAVIGATION -->
-<nav class="bottom-nav">
-  <button class="nav-btn active" onclick="showPage('home')">
-    <b>⌂</b>Home
-  </button>
-  <button class="nav-btn" onclick="showPage('explore')">
-    <b>⌕</b>Explore
-  </button>
-  <button class="nav-btn" onclick="showPage('library')">
-    <b>▤</b>Library
-  </button>
-  <button class="nav-btn" onclick="showPage('profile')">
-    <b>◉</b>Profile
-  </button>
-</nav>
-
 <audio id="audioPlayer" preload="metadata"></audio>
 
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="showPage('home')">
+    <span>⌂</span>HOME
+  </button>
+  <button class="nav-item" onclick="showPage('explore')">
+    <span>⌕</span>EXPLORE
+  </button>
+  <button class="nav-item" onclick="showPage('charts')">
+    <span>⌁</span>CHARTS
+  </button>
+  <button class="nav-item" onclick="showPage('playlists')">
+    <span>▤</span>PLAYLISTS
+  </button>
+  <button class="nav-item" onclick="showPage('profile')">
+    <span>◉</span>PROFILE
+  </button>
+</nav>
 <script>
-/* =================================
-   HEX MUSIC DAY 2
-   INDEXEDDB STORAGE ENGINE
-================================= */
+/* =====================================
+   HEX MUSIC DATABASE CONNECTION
+===================================== */
 
-const DB_NAME = "HEX_MUSIC_DATABASE";
-const DB_VERSION = 1;
-const STORE_NAME = "tracks";
+const HEX_URL = "https://paoohgahhtfmubdbkdvf.supabase.co";
+const HEX_KEY = "sb_publishable_HvCqIKEl38Av10DNlrpJ3A_XzzWEUzo";
 
-let db;
-let musicLibrary = [];
-let recentTracks = [];
+const HEX_DB = window.supabase.createClient(HEX_URL, HEX_KEY);
+
+let hexTracks = [];
+let localTracks = [];
 let currentTrackIndex = -1;
-let currentFilter = "All";
-let isPlaying = false;
+let currentSource = "remote";
+let currentGenre = "All";
+let currentUser = null;
+let currentProfile = null;
+let currentAudioUrl = null;
 
 const audio = document.getElementById("audioPlayer");
 
-/* DATABASE CONNECTION */
+const $ = id => document.getElementById(id);
 
-function openDatabase(){
-  return new Promise((resolve,reject)=>{
-    const request = indexedDB.open(DB_NAME,DB_VERSION);
-
-    request.onupgradeneeded = event=>{
-      const database = event.target.result;
-
-      if(!database.objectStoreNames.contains(STORE_NAME)){
-        database.createObjectStore(STORE_NAME,{
-          keyPath:"id",
-          autoIncrement:true
-        });
-      }
-    };
-
-    request.onsuccess = event=>{
-      db = event.target.result;
-      resolve(db);
-    };
-
-    request.onerror = ()=>{
-      reject(request.error);
-    };
-  });
+function notify(message) {
+  alert("HEX MUSIC // " + message);
 }
 
-/* SAVE TRACK */
-
-function saveTrack(file){
-  return new Promise((resolve,reject)=>{
-    const transaction = db.transaction(
-      STORE_NAME,"readwrite"
-    );
-
-    const store = transaction.objectStore(STORE_NAME);
-
-    const track = {
-      title:file.name.replace(/\.[^/.]+$/,""),
-      artist:"Local Music",
-      fileName:file.name,
-      type:file.type || "audio/mpeg",
-      size:file.size,
-      dateAdded:new Date().toISOString(),
-      audioBlob:file
-    };
-
-    const request = store.add(track);
-
-    request.onsuccess = ()=>{
-      resolve(request.result);
-    };
-
-    request.onerror = ()=>{
-      reject(request.error);
-    };
-  });
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
 
-/* LOAD SAVED MUSIC */
-
-function loadMusic(){
-  return new Promise((resolve,reject)=>{
-    const transaction = db.transaction(
-      STORE_NAME,"readonly"
-    );
-
-    const store = transaction.objectStore(STORE_NAME);
-    const request = store.getAll();
-
-    request.onsuccess = ()=>{
-      musicLibrary = request.result || [];
-      resolve(musicLibrary);
-    };
-
-    request.onerror = ()=>{
-      reject(request.error);
-    };
-  });
+function formatNumber(value) {
+  return Number(value || 0).toLocaleString();
 }
 
-/* DELETE TRACK */
-
-function deleteTrack(id){
-  return new Promise((resolve,reject)=>{
-    const transaction = db.transaction(
-      STORE_NAME,"readwrite"
-    );
-
-    const request = transaction.objectStore(STORE_NAME).delete(id);
-
-    request.onsuccess = ()=>resolve();
-    request.onerror = ()=>reject(request.error);
-  });
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const minutes = Math.floor(seconds / 60);
+  const remaining = Math.floor(seconds % 60);
+  return minutes + ":" + String(remaining).padStart(2, "0");
 }
 
-/* IMPORT AUDIO FILES */
+function getCoverUrl(path) {
+  if (!path) return "";
+  const { data } = HEX_DB.storage
+    .from("hex-covers")
+    .getPublicUrl(path);
+  return data.publicUrl;
+}
 
-document.getElementById("musicFiles").addEventListener(
-  "change",async function(event){
+/* =====================================
+   NAVIGATION
+===================================== */
 
-    const files = Array.from(event.target.files || []);
-
-    if(!files.length)return;
-
-    let saved = 0;
-
-    for(const file of files){
-      if(!file.type.startsWith("audio/") &&
-         !file.name.toLowerCase().endsWith(".mp3")){
-        continue;
-      }
-
-      try{
-        await saveTrack(file);
-        saved++;
-      }catch(error){
-        console.error("Import failed:",error);
-      }
-    }
-
-    await loadMusic();
-    renderAll();
-
-    alert(saved + " track(s) saved to your HEX MUSIC library.");
-
-    event.target.value = "";
-  }
-);
-
-/* NAVIGATION */
-
-function showPage(page){
-  document.querySelectorAll(".page").forEach(section=>{
-    section.classList.remove("active");
+function showPage(name) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
   });
 
-  const target = document.getElementById(page+"Page");
+  const page = $(name + "Page");
+  if (page) page.classList.add("active");
 
-  if(target)target.classList.add("active");
-
-  document.querySelectorAll(".nav-btn").forEach(button=>{
+  document.querySelectorAll(".nav-item").forEach(button => {
     button.classList.remove("active");
   });
 
-  const index = ["home","explore","library","profile"].indexOf(page);
+  const nav = {
+    home:0,
+    explore:1,
+    charts:2,
+    playlists:3,
+    profile:4
+  };
 
-  if(index >= 0){
-    document.querySelectorAll(".nav-btn")[index]
+  const index = nav[name];
+  if (index !== undefined) {
+    document.querySelectorAll(".nav-item")[index]
       .classList.add("active");
   }
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  if (name === "charts") loadChart("top");
+  if (name === "playlists") loadPlaylists();
+  if (name === "profile") refreshAccount();
 }
 
-/* MUSIC FILTER */
+/* =====================================
+   LOAD APPROVED MUSIC
+===================================== */
 
-function setFilter(filter,button){
-  currentFilter = filter;
+async function loadMusic() {
+  $("connectionStatus").textContent = "SYNCING...";
 
-  document.querySelectorAll(".filter-btn").forEach(btn=>{
-    btn.classList.remove("active");
-  });
+  try {
+    const { data, error } = await HEX_DB
+      .from("hex_music_discovery")
+      .select("*")
+      .order("published_at", { ascending:false });
 
-  button.classList.add("active");
+    if (error) throw error;
 
-  renderMusic();
+    hexTracks = data || [];
+
+    renderMusic();
+    $("connectionStatus").textContent = "CONNECTED";
+  } catch (error) {
+    console.error("Music loading error:", error);
+    $("connectionStatus").textContent = "OFFLINE";
+    $("homeTracks").innerHTML =
+      '<div class="empty-state">Unable to load music. Check your database permissions.</div>';
+    $("exploreTracks").innerHTML =
+      '<div class="empty-state">Music discovery is temporarily unavailable.</div>';
+  }
+
+  loadArtists();
 }
 
-/* MUSIC CARD */
+/* =====================================
+   MUSIC CARDS
+===================================== */
 
-function createMusicCard(track,index){
+function trackCard(track) {
+  const cover = getCoverUrl(track.cover_path);
+  const trackId = escapeHTML(track.track_id || track.id);
+
   return `
-    <div class="music-card">
-      <div class="cover">♫</div>
-
-      <h3>${escapeHTML(track.title)}</h3>
-      <p>${escapeHTML(track.artist)}</p>
-
-      <div class="card-actions">
-        <span class="track-label">SAVED AUDIO</span>
-        <button class="play-card"
-          onclick="playTrack(${index})">▶</button>
+    <article class="track-card">
+      ${
+        cover
+        ? `<img class="cover" src="${escapeHTML(cover)}" alt="Cover artwork" loading="lazy">`
+        : `<div class="cover-placeholder">HEX</div>`
+      }
+      <div class="track-info">
+        <h3>${escapeHTML(track.title)}</h3>
+        <p>${escapeHTML(track.artist_name || "Independent Artist")} · ${escapeHTML(track.genre || "Other")}</p>
+        <div class="track-stats">
+          <span>◉ ${formatNumber(track.views)}</span>
+          <span>♥ ${formatNumber(track.likes)}</span>
+          <span>↓ ${formatNumber(track.downloads)}</span>
+        </div>
+        <div class="track-actions">
+          <button class="play-btn" onclick="playRemote('${trackId}')">▶</button>
+          <button class="small-action" onclick="likeTrack('${trackId}')">♡</button>
+        </div>
       </div>
-    </div>
+    </article>
   `;
 }
 
-/* SAFE TEXT DISPLAY */
+function renderMusic() {
+  const home = hexTracks.slice(0, 8);
 
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,char=>{
-    const map={
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
+  $("homeTracks").innerHTML = home.length
+    ? home.map(trackCard).join("")
+    : '<div class="empty-state">No approved releases yet.</div>';
+
+  renderExplore();
+}
+
+function renderExplore() {
+  let filtered = hexTracks;
+
+  if (currentGenre !== "All") {
+    filtered = filtered.filter(track =>
+      String(track.genre || "").toLowerCase() === currentGenre.toLowerCase()
+    );
+  }
+
+  $("exploreTracks").innerHTML = filtered.length
+    ? filtered.map(trackCard).join("")
+    : '<div class="empty-state">No music found in this category.</div>';
+}
+
+/* =====================================
+   SEARCH AND GENRES
+===================================== */
+
+function searchTracks(value) {
+  const query = String(value || "").toLowerCase().trim();
+
+  const results = hexTracks.filter(track =>
+    [
+      track.title,
+      track.artist_name,
+      track.genre
+    ].some(item => String(item || "").toLowerCase().includes(query))
+  );
+
+  $("exploreTracks").innerHTML = results.length
+    ? results.map(trackCard).join("")
+    : '<div class="empty-state">No matching music found.</div>';
+
+  showPage("explore");
+}
+
+function filterGenre(genre, button) {
+  currentGenre = genre;
+
+  document.querySelectorAll(".genre").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+
+  renderExplore();
+}
+
+/* =====================================
+   CHARTS
+===================================== */
+
+const chartConfig = {
+  top:{
+    table:"hex_top_50",
+    title:"HEX TOP 50"
+  },
+  trending:{
+    table:"hex_trending_this_week",
+    title:"TRENDING THIS WEEK"
+  },
+  downloads:{
+    table:"hex_most_downloaded",
+    title:"MOST DOWNLOADED"
+  },
+  likes:{
+    table:"hex_most_liked",
+    title:"MOST LIKED"
+  },
+  new:{
+    table:"hex_new_releases",
+    title:"NEW RELEASES"
+  }
+};
+
+async function loadChart(type, button) {
+  const config = chartConfig[type] || chartConfig.top;
+
+  $("chartTitle").textContent = config.title;
+  $("chartList").innerHTML =
+    '<div class="empty-state">Loading chart...</div>';
+
+  if (button) {
+    document.querySelectorAll("#chartsPage .genre")
+      .forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+  }
+
+  try {
+    const { data, error } = await HEX_DB
+      .from(config.table)
+      .select("*")
+      .limit(50);
+
+    if (error) throw error;
+
+    $("chartList").innerHTML = data.length
+      ? data.map((track, index) => `
+        <div class="chart-row">
+          <div class="chart-rank">${index + 1}</div>
+          <div class="chart-detail">
+            <strong>${escapeHTML(track.title)}</strong>
+            <small>${escapeHTML(track.artist_name || "HEX Artist")}</small>
+          </div>
+          <button class="play-btn"
+            onclick="playRemote('${escapeHTML(track.track_id || track.id)}')">▶</button>
+        </div>
+      `).join("")
+      : '<div class="empty-state">No chart entries available yet.</div>';
+
+  } catch (error) {
+    console.error("Chart error:", error);
+    $("chartList").innerHTML =
+      '<div class="empty-state">Chart unavailable. Check view permissions.</div>';
+  }
+}
+
+/* =====================================
+   ARTIST DIRECTORY
+===================================== */
+
+async function loadArtists() {
+  try {
+    const { data, error } = await HEX_DB
+      .from("hex_artist_directory")
+      .select("*")
+      .limit(20);
+
+    if (error) throw error;
+
+    console.log("HEX artists loaded:", data.length);
+  } catch (error) {
+    console.error("Artist directory:", error);
+  }
+}
+
+/* =====================================
+   LIKE SYSTEM
+===================================== */
+
+async function likeTrack(trackId) {
+  if (!currentUser) {
+    notify("Sign in to like music.");
+    showPage("profile");
+    return;
+  }
+
+  const { error } = await HEX_DB
+    .from("track_likes")
+    .insert({
+      track_id:trackId,
+      user_id:currentUser.id
+    });
+
+  if (error) {
+    notify(error.code === "23505"
+      ? "You already liked this track."
+      : error.message);
+    return;
+  }
+
+  notify("Like recorded.");
+  await loadMusic();
+}
+
+/* =====================================
+   PLAYLISTS
+===================================== */
+
+async function createPlaylist() {
+  if (!currentUser) {
+    notify("Sign in before creating playlists.");
+    return;
+  }
+
+  const name = $("playlistName").value.trim();
+  const description = $("playlistDescription").value.trim();
+
+  if (!name) {
+    notify("Enter a playlist name.");
+    return;
+  }
+
+  const { error } = await HEX_DB
+    .from("playlists")
+    .insert({
+      user_id:currentUser.id,
+      name,
+      description,
+      visibility:"private"
+    });
+
+  if (error) {
+    notify(error.message);
+    return;
+  }
+
+  $("playlistName").value = "";
+  $("playlistDescription").value = "";
+
+  notify("Playlist created.");
+  loadPlaylists();
+}
+
+async function loadPlaylists() {
+  if (!currentUser) {
+    $("playlistList").innerHTML =
+      '<div class="empty-state">Sign in to manage your playlists.</div>';
+    return;
+  }
+
+  const { data, error } = await HEX_DB
+    .from("playlists")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending:false });
+
+  if (error) {
+    $("playlistList").innerHTML =
+      '<div class="empty-state">Unable to load playlists.</div>';
+    return;
+  }
+
+  $("playlistList").innerHTML = (data || []).map(playlist => `
+    <div class="panel">
+      <h3>${escapeHTML(playlist.name)}</h3>
+      <p class="notice">${escapeHTML(playlist.description || "No description")}</p>
+      <button class="btn btn-outline"
+        onclick="openPlaylist('${escapeHTML(playlist.id)}')">OPEN PLAYLIST</button>
+    </div>
+  `).join("") || '<div class="empty-state">No playlists created yet.</div>';
+}
+
+async function openPlaylist(id) {
+  const { data, error } = await HEX_DB
+    .from("playlist_tracks")
+    .select("track_id, position, tracks(id,title,genre)")
+    .eq("playlist_id", id)
+    .order("position");
+
+  if (error) {
+    notify(error.message);
+    return;
+  }
+
+  const names = (data || []).map(item => item.tracks?.title)
+    .filter(Boolean);
+
+  notify(names.length ? names.join("\n") : "This playlist is empty.");
+}
+
+/* =====================================
+   DATABASE INITIALIZATION
+===================================== */
+
+async function initializeHEX() {
+  try {
+    const { data, error } = await HEX_DB.auth.getSession();
+    if (error) throw error;
+
+    if (data.session) {
+      currentUser = data.session.user;
+      await refreshAccount();
+    }
+  } catch (error) {
+    console.error("Session check:", error);
+  }
+
+  await loadMusic();
+}
+
+initializeHEX();
+  </script>
+  
+<script>
+/* =====================================
+   HEX MUSIC - PART 3
+   PLAYER, LOCAL MUSIC & AUTHENTICATION
+===================================== */
+
+let localDatabase = null;
+let activeObjectUrl = null;
+let viewedTracks = new Set();
+
+/* ---------- LOCAL DATABASE ---------- */
+
+function openHexDatabase(){
+  return new Promise((resolve,reject)=>{
+    const request = indexedDB.open("HEX_MUSIC_LOCAL",1);
+
+    request.onupgradeneeded = event => {
+      const db = event.target.result;
+
+      if(!db.objectStoreNames.contains("tracks")){
+        db.createObjectStore("tracks",{keyPath:"id"});
+      }
     };
 
-    return map[char];
+    request.onsuccess = event => {
+      localDatabase = event.target.result;
+      resolve(localDatabase);
+    };
+
+    request.onerror = () => reject(request.error);
   });
 }
 
-/* RENDER EXPLORE */
-
-function renderMusic(){
-  const search = (
-    document.getElementById("searchInput").value || ""
-  ).toLowerCase();
-
-  const filtered = musicLibrary.filter(track=>{
-    const matchesSearch =
-      track.title.toLowerCase().includes(search) ||
-      track.artist.toLowerCase().includes(search);
-
-    return matchesSearch;
+function saveLocalTrack(track){
+  return new Promise((resolve,reject)=>{
+    const transaction = localDatabase.transaction("tracks","readwrite");
+    transaction.objectStore("tracks").put(track);
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error);
   });
+}
 
-  const grid = document.getElementById("musicGrid");
+function getSavedLocalTracks(){
+  return new Promise((resolve,reject)=>{
+    const transaction = localDatabase.transaction("tracks","readonly");
+    const request = transaction.objectStore("tracks").getAll();
 
-  if(!filtered.length){
-    grid.innerHTML =
-      '<div class="empty-state">No matching music found.</div>';
-    return;
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function deleteSavedLocalTrack(id){
+  return new Promise((resolve,reject)=>{
+    const transaction = localDatabase.transaction("tracks","readwrite");
+    transaction.objectStore("tracks").delete(id);
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error);
+  });
+}
+
+/* ---------- LOCAL MUSIC IMPORT ---------- */
+
+async function importLocalMusic(event){
+  const files = Array.from(event.target.files || []);
+
+  if(!files.length) return;
+
+  for(const file of files){
+    if(!file.type.startsWith("audio/")){
+      notify("Unsupported file: "+file.name);
+      continue;
+    }
+
+    const track = {
+      id: crypto.randomUUID(),
+      title: file.name.replace(/\.[^/.]+$/,""),
+      artist_name: "Your Device",
+      genre: "Local",
+      audioBlob: file,
+      isLocal: true,
+      created_at: new Date().toISOString()
+    };
+
+    try{
+      await saveLocalTrack(track);
+    }catch(error){
+      notify("Could not save "+file.name);
+    }
   }
 
-  grid.innerHTML = filtered.map(track=>{
-    const index = musicLibrary.findIndex(item=>item.id===track.id);
-    return createMusicCard(track,index);
-  }).join("");
+  event.target.value = "";
+  await loadLocalMusic();
+  notify("Local music imported.");
 }
 
-/* RENDER LIBRARY */
+async function loadLocalMusic(){
+  try{
+    localTracks = await getSavedLocalTracks();
 
-function renderLibrary(){
-  const list = document.getElementById("libraryList");
+    $("localTracks").innerHTML = localTracks.length
+      ? localTracks.map(track => `
+        <div class="track-card">
+          <div class="track-info">
+            <strong>${escapeHTML(track.title)}</strong>
+            <p>Your Device · Local Music</p>
+          </div>
+          <button onclick="playLocalTrack('${track.id}')">
+            PLAY
+          </button>
+          <button onclick="removeLocalTrack('${track.id}')">
+            DELETE
+          </button>
+        </div>
+      `).join("")
+      : "<p>No local music imported yet.</p>";
 
-  if(!musicLibrary.length){
-    list.innerHTML =
-      '<div class="empty-state">Your library is empty. Import music to begin.</div>';
-    return;
+  }catch(error){
+    console.error(error);
+  }
+}
+
+async function removeLocalTrack(id){
+  await deleteSavedLocalTrack(id);
+  await loadLocalMusic();
+  notify("Local track removed.");
+}
+
+/* ---------- MUSIC PLAYER ---------- */
+
+function setPlayerDetails(track,cover){
+  $("playerTitle").textContent = track.title || "Unknown Track";
+  $("playerArtist").textContent = track.artist_name || "Unknown Artist";
+
+  $("playerCover").src = cover || "";
+  $("miniPlayer").classList.add("active");
+}
+
+function playAudioSource(url,track,cover){
+  const audio = $("audioPlayer");
+
+  if(activeObjectUrl){
+    URL.revokeObjectURL(activeObjectUrl);
+    activeObjectUrl = null;
   }
 
-  list.innerHTML = musicLibrary.map((track,index)=>`
-    <div class="library-item">
-      <div class="player-art">♫</div>
+  audio.src = url;
+  currentSource = track.isLocal ? "local" : "online";
 
-      <div class="details">
-        <strong>${escapeHTML(track.title)}</strong>
-        <small>${escapeHTML(track.fileName)}</small>
-      </div>
-
-      <button class="play-card"
-        onclick="playTrack(${index})">▶</button>
-
-      <button class="delete-btn"
-        onclick="removeTrack(${track.id})">✕</button>
-    </div>
-  `).join("");
-}
-
-/* HOME LIBRARY */
-
-function renderHomeLibrary(){
-  const container = document.getElementById("homeLibrary");
-
-  const latest = musicLibrary.slice(-4).reverse();
-
-  if(!latest.length){
-    container.innerHTML =
-      '<div class="empty-state">Import your first MP3 to begin.</div>';
-    return;
-  }
-
-  container.innerHTML = latest.map(track=>{
-    const index = musicLibrary.findIndex(item=>item.id===track.id);
-    return createMusicCard(track,index);
-  }).join("");
-}
-
-/* UPDATE COUNTS */
-
-function updateCounts(){
-  const count = musicLibrary.length + " TRACKS";
-
-  document.getElementById("libraryCount").textContent = count;
-  document.getElementById("libraryCount2").textContent = count;
-}
-
-/* RENDER EVERYTHING */
-
-function renderAll(){
-  renderMusic();
-  renderLibrary();
-  renderHomeLibrary();
-  renderRecent();
-  updateCounts();
-}
-</script>
-<script>
-/* =================================
-   HEX MUSIC PLAYBACK ENGINE
-================================= */
-
-function playTrack(index){
-  if(index < 0 || index >= musicLibrary.length)return;
-
-  currentTrackIndex = index;
-
-  const track = musicLibrary[index];
-
-  if(audio.src){
-    URL.revokeObjectURL(audio.src);
-  }
-
-  const audioURL = URL.createObjectURL(track.audioBlob);
-
-  audio.src = audioURL;
-
-  document.getElementById("playerTitle").textContent =
-    track.title;
-
-  document.getElementById("playerArtist").textContent =
-    track.artist;
-
-  document.getElementById("miniPlayer").style.display = "block";
-
-  addToRecent(track);
+  setPlayerDetails(track,cover);
 
   audio.play().then(()=>{
-    isPlaying = true;
-    updatePlayButton();
+    $("mainPlayButton").textContent = "Ⅱ";
+    updatePlaybackTime();
+
+    if(!track.isLocal && !viewedTracks.has(track.id)){
+      viewedTracks.add(track.id);
+      HEX_DB.rpc("record_track_view",{
+        p_track_id:track.id
+      }).then(({error})=>{
+        if(error) console.error("View count:",error.message);
+      });
+    }
+
   }).catch(error=>{
-    console.error("Playback error:",error);
-    alert("Unable to play this audio file.");
+    console.error(error);
+    notify("Playback failed. Check the audio file or connection.");
   });
 }
 
-/* PLAY / PAUSE */
+async function playLocalTrack(id){
+  const track = localTracks.find(item=>item.id===id);
 
-function togglePlay(){
-  if(currentTrackIndex === -1){
-    if(musicLibrary.length){
-      playTrack(0);
-    }else{
-      alert("Import music before playing.");
+  if(!track) return;
+
+  activeObjectUrl = URL.createObjectURL(track.audioBlob);
+
+  playAudioSource(
+    activeObjectUrl,
+    track,
+    ""
+  );
+}
+
+async function playOnlineTrack(id){
+  try{
+    const {data:track,error} = await HEX_DB
+      .from("tracks")
+      .select("id,title,artist_id,audio_path,cover_path,status")
+      .eq("id",id)
+      .eq("status","approved")
+      .maybeSingle();
+
+    if(error) throw error;
+    if(!track || !track.audio_path){
+      notify("This track is not available.");
+      return;
     }
+
+    const {data:signedData,error:signedError} = await HEX_DB
+      .storage
+      .from("hex-audio")
+      .createSignedUrl(track.audio_path,3600);
+
+    if(signedError) throw signedError;
+
+    const cover = getCoverUrl(track.cover_path);
+
+    const displayTrack = hexTracks.find(item=>
+      String(item.track_id || item.id) === String(id)
+    ) || track;
+
+    playAudioSource(
+      signedData.signedUrl,
+      displayTrack,
+      cover
+    );
+
+  }catch(error){
+    console.error(error);
+    notify("Unable to stream this track: "+error.message);
+  }
+}
+
+function togglePlayback(){
+  const audio = $("audioPlayer");
+
+  if(!audio.src){
+    notify("Select a track first.");
     return;
   }
 
   if(audio.paused){
-    audio.play();
+    audio.play().then(()=>{
+      $("mainPlayButton").textContent = "Ⅱ";
+    }).catch(()=>notify("Playback could not start."));
   }else{
     audio.pause();
+    $("mainPlayButton").textContent = "▶";
   }
 }
 
-audio.addEventListener("play",()=>{
-  isPlaying = true;
-  updatePlayButton();
-});
+function updatePlaybackTime(){
+  const audio = $("audioPlayer");
 
-audio.addEventListener("pause",()=>{
-  isPlaying = false;
-  updatePlayButton();
-});
+  $("currentTime").textContent = formatTime(audio.currentTime);
+  $("durationTime").textContent = formatTime(audio.duration);
 
-function updatePlayButton(){
-  document.getElementById("playPauseBtn").textContent =
-    isPlaying ? "Ⅱ" : "▶";
-}
-
-/* NEXT TRACK */
-
-function nextTrack(){
-  if(!musicLibrary.length)return;
-
-  let next = currentTrackIndex + 1;
-
-  if(next >= musicLibrary.length)next = 0;
-
-  playTrack(next);
-}
-
-/* PREVIOUS TRACK */
-
-function previousTrack(){
-  if(!musicLibrary.length)return;
-
-  let previous = currentTrackIndex - 1;
-
-  if(previous < 0)previous = musicLibrary.length - 1;
-
-  playTrack(previous);
-}
-
-/* AUTO NEXT */
-
-audio.addEventListener("ended",()=>{
-  nextTrack();
-});
-
-/* PROGRESS BAR */
-
-audio.addEventListener("timeupdate",()=>{
-  if(!audio.duration)return;
-
-  const percentage =
-    (audio.currentTime / audio.duration) * 100;
-
-  document.getElementById("progressBar").value =
-    percentage;
-
-  document.getElementById("currentTime").textContent =
-    formatTime(audio.currentTime);
-
-  document.getElementById("duration").textContent =
-    formatTime(audio.duration);
-});
-
-document.getElementById("progressBar")
-.addEventListener("input",function(){
   if(audio.duration){
-    audio.currentTime =
-      (this.value / 100) * audio.duration;
+    $("progressBar").value =
+      (audio.currentTime / audio.duration) * 100;
   }
-});
-
-/* VOLUME */
-
-document.getElementById("volumeBar")
-.addEventListener("input",function(){
-  audio.volume = Number(this.value);
-});
-
-audio.volume = 0.8;
-
-/* TIME FORMAT */
-
-function formatTime(seconds){
-  if(!Number.isFinite(seconds))return "0:00";
-
-  const minutes = Math.floor(seconds / 60);
-  const remaining = Math.floor(seconds % 60);
-
-  return minutes + ":" +
-    String(remaining).padStart(2,"0");
 }
 
-/* =================================
-   RECENTLY PLAYED
-================================= */
+function seekAudio(value){
+  const audio = $("audioPlayer");
 
-function addToRecent(track){
-  recentTracks = recentTracks.filter(
-    item=>item.id !== track.id
-  );
-
-  recentTracks.unshift({
-    id:track.id,
-    title:track.title,
-    artist:track.artist
-  });
-
-  recentTracks = recentTracks.slice(0,8);
-
-  try{
-    localStorage.setItem(
-      "hexMusicRecent",
-      JSON.stringify(recentTracks)
-    );
-  }catch(error){
-    console.error("Recent history could not be saved:",error);
+  if(audio.duration){
+    audio.currentTime = audio.duration * (Number(value)/100);
   }
-
-  renderRecent();
 }
 
-function loadRecent(){
-  try{
-    recentTracks = JSON.parse(
-      localStorage.getItem("hexMusicRecent") || "[]"
+function playNext(){
+  if(currentSource === "local"){
+    const index = localTracks.findIndex(track=>
+      track.id === $("audioPlayer").dataset.trackId
     );
 
-    if(!Array.isArray(recentTracks)){
-      recentTracks = [];
+    if(localTracks[index+1]){
+      playLocalTrack(localTracks[index+1].id);
     }
-  }catch(error){
-    recentTracks = [];
-  }
-}
-
-function renderRecent(){
-  const container = document.getElementById("recentList");
-
-  if(!container)return;
-
-  if(!recentTracks.length){
-    container.innerHTML =
-      '<div class="empty-state">Your listening history will appear here.</div>';
     return;
   }
 
-  container.innerHTML = recentTracks.map(track=>{
-    const index = musicLibrary.findIndex(
-      item=>item.id === track.id
-    );
+  if(!hexTracks.length) return;
 
-    if(index === -1)return "";
-
-    return `
-      <div class="music-card">
-        <div class="cover">♫</div>
-        <h3>${escapeHTML(track.title)}</h3>
-        <p>${escapeHTML(track.artist)}</p>
-        <button class="play-card"
-          onclick="playTrack(${index})">▶</button>
-      </div>
-    `;
-  }).join("");
-
-  if(!container.innerHTML.trim()){
-    container.innerHTML =
-      '<div class="empty-state">Play a saved track to build your history.</div>';
-  }
-}
-
-/* =================================
-   DELETE SAVED TRACK
-================================= */
-
-async function removeTrack(id){
-  const confirmed = confirm(
-    "Remove this track permanently from your HEX MUSIC library?"
+  const index = hexTracks.findIndex(track=>
+    String(track.track_id || track.id) ===
+    String($("audioPlayer").dataset.trackId)
   );
 
-  if(!confirmed)return;
+  const next = hexTracks[index+1] || hexTracks[0];
 
+  playOnlineTrack(next.track_id || next.id);
+}
+
+function playPrevious(){
+  if(currentSource !== "online" || !hexTracks.length) return;
+
+  const index = hexTracks.findIndex(track=>
+    String(track.track_id || track.id) ===
+    String($("audioPlayer").dataset.trackId)
+  );
+
+  const previous = hexTracks[index-1] || hexTracks[hexTracks.length-1];
+
+  playOnlineTrack(previous.track_id || previous.id);
+}
+
+/* ---------- DOWNLOADS ---------- */
+
+async function downloadOnlineTrack(id){
   try{
-    await deleteTrack(id);
+    const {data:track,error} = await HEX_DB
+      .from("tracks")
+      .select("id,title,audio_path,status")
+      .eq("id",id)
+      .eq("status","approved")
+      .maybeSingle();
 
-    if(
-      currentTrackIndex !== -1 &&
-      musicLibrary[currentTrackIndex] &&
-      musicLibrary[currentTrackIndex].id === id
-    ){
-      audio.pause();
-      audio.removeAttribute("src");
-      audio.load();
+    if(error) throw error;
 
-      currentTrackIndex = -1;
-      isPlaying = false;
-
-      document.getElementById("miniPlayer").style.display =
-        "none";
+    if(!track || !track.audio_path){
+      notify("Download unavailable.");
+      return;
     }
 
-    recentTracks = recentTracks.filter(
-      item=>item.id !== id
+    const {data,error:signedError} = await HEX_DB
+      .storage
+      .from("hex-audio")
+      .createSignedUrl(track.audio_path,3600);
+
+    if(signedError) throw signedError;
+
+    const link = document.createElement("a");
+    link.href = data.signedUrl;
+    link.download = track.title + ".mp3";
+    link.target = "_blank";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    const {error:countError} = await HEX_DB.rpc(
+      "record_track_download",
+      {p_track_id:id}
     );
 
-    localStorage.setItem(
-      "hexMusicRecent",
-      JSON.stringify(recentTracks)
-    );
+    if(countError) console.error(countError);
 
-    await loadMusic();
-    renderAll();
-
-    alert("Track removed from your library.");
+    notify("Download started.");
 
   }catch(error){
     console.error(error);
-    alert("Could not remove this track.");
+    notify("Download failed: "+error.message);
   }
 }
 
-/* =================================
-   DATABASE STARTUP
-================================= */
+/* ---------- ACCOUNT ---------- */
 
-async function startHexMusic(){
+async function refreshAccount(){
+  const {data:{session}} = await HEX_DB.auth.getSession();
+
+  currentUser = session ? session.user : null;
+  currentProfile = null;
+
+  $("authPanel").style.display = currentUser ? "none" : "block";
+  $("accountPanel").style.display = currentUser ? "block" : "none";
+
+  if(!currentUser){
+    $("artistPanel").style.display = "none";
+    $("founderPanel").style.display = "none";
+    return;
+  }
+
+  const {data:profile,error} = await HEX_DB
+    .from("profiles")
+    .select("*")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+
+  if(error){
+    notify("Profile loading failed: "+error.message);
+    return;
+  }
+
+  currentProfile = profile;
+
+  $("accountName").textContent =
+    profile?.display_name || currentUser.email;
+
+  $("accountRole").textContent =
+    (profile?.role || "artist") + " · " +
+    (profile?.status || "pending");
+
+  const approved = profile?.status === "approved";
+
+  $("artistPanel").style.display =
+    approved && profile?.role === "artist" ? "block" : "none";
+
+  $("founderPanel").style.display =
+    approved && profile?.role === "founder" ? "block" : "none";
+
+  if(profile?.role === "artist" && approved){
+    loadArtistUploads();
+    loadArtistAnalytics();
+  }
+
+  if(profile?.role === "founder" && approved){
+    loadFounderDashboard();
+  }
+}
+
+async function signInHEX(){
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
+
+  if(!email || !password){
+    $("authMessage").textContent = "Enter your email and password.";
+    return;
+  }
+
+  $("authMessage").textContent = "Signing in...";
+
+  const {error} = await HEX_DB.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if(error){
+    $("authMessage").textContent = error.message;
+    return;
+  }
+
+  $("authMessage").textContent = "Signed in successfully.";
+  await refreshAccount();
+  await loadMusic();
+  showPage("profile");
+}
+
+async function signOutHEX(){
+  const {error} = await HEX_DB.auth.signOut();
+
+  if(error){
+    notify(error.message);
+    return;
+  }
+
+  currentUser = null;
+  currentProfile = null;
+
+  await refreshAccount();
+  notify("Signed out.");
+}
+
+/* ---------- AUDIO EVENTS ---------- */
+
+$("audioPlayer").addEventListener("timeupdate",updatePlaybackTime);
+
+$("audioPlayer").addEventListener("ended",()=>{
+  $("mainPlayButton").textContent = "▶";
+  playNext();
+});
+
+$("audioPlayer").addEventListener("pause",()=>{
+  $("mainPlayButton").textContent = "▶";
+});
+
+$("audioPlayer").addEventListener("play",()=>{
+  $("mainPlayButton").textContent = "Ⅱ";
+});
+
+$("audioPlayer").addEventListener("loadedmetadata",updatePlaybackTime);
+
+$("audioPlayer").addEventListener("error",()=>{
+  notify("Audio could not be loaded.");
+});
+
+/* ---------- CONNECT BUTTONS ---------- */
+
+$("localFiles").addEventListener("change",importLocalMusic);
+
+$("mainPlayButton").addEventListener("click",togglePlayback);
+
+$("progressBar").addEventListener("input",event=>{
+  seekAudio(event.target.value);
+});
+
+/* ---------- START LOCAL DATABASE ---------- */
+
+openHexDatabase()
+  .then(loadLocalMusic)
+  .catch(error=>{
+    console.error(error);
+    notify("Local music storage is unavailable.");
+  });
+
+</script>
+<script>
+/* =====================================
+   HEX MUSIC - PART 4
+   ARTISTS, FOUNDER & FINAL CONTROLS
+===================================== */
+
+/* ---------- PLAYER TRACK ID FIX ---------- */
+
+const originalPlayAudioSource = playAudioSource;
+
+playAudioSource = function(url,track,cover){
+  $("audioPlayer").dataset.trackId = track.id ||
+    track.track_id || "";
+
+  originalPlayAudioSource(url,track,cover);
+};
+
+async function playLocalTrack(id){
+  const track = localTracks.find(item=>item.id===id);
+  if(!track) return;
+
+  $("audioPlayer").dataset.trackId = id;
+
+  if(activeObjectUrl){
+    URL.revokeObjectURL(activeObjectUrl);
+  }
+
+  activeObjectUrl = URL.createObjectURL(track.audioBlob);
+
+  playAudioSource(activeObjectUrl,track,"");
+}
+
+/* ---------- ARTIST UPLOAD ---------- */
+
+async function uploadTrack(){
+  if(!currentUser || !currentProfile){
+    notify("Sign in first.");
+    return;
+  }
+
+  if(
+    currentProfile.role !== "artist" ||
+    currentProfile.status !== "approved"
+  ){
+    notify("Only approved artists can upload.");
+    return;
+  }
+
+  const title = $("uploadTitle").value.trim();
+  const genre = $("uploadGenre").value;
+  const audioFile = $("uploadAudio").files[0];
+  const coverFile = $("uploadCover").files[0];
+
+  if(!title || !audioFile){
+    notify("Enter a title and select an audio file.");
+    return;
+  }
+
+  if(!audioFile.type.startsWith("audio/")){
+    notify("Please select a valid audio file.");
+    return;
+  }
+
+  const safeName = file =>
+    file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+
+  const unique = crypto.randomUUID();
+
+  const audioPath =
+    currentUser.id + "/" + unique + "-" + safeName(audioFile);
+
+  let coverPath = null;
+
+  notify("Uploading your music...");
+
   try{
-    await openDatabase();
-    await loadMusic();
+    const {error:audioError} = await HEX_DB
+      .storage
+      .from("hex-audio")
+      .upload(audioPath,audioFile,{
+        contentType:audioFile.type,
+        upsert:false
+      });
 
-    loadRecent();
-    renderAll();
+    if(audioError) throw audioError;
 
-    document.getElementById("storageStatus").textContent =
-      "LOCAL STORAGE READY ✓";
+    if(coverFile){
+      if(!coverFile.type.startsWith("image/")){
+        throw new Error("Cover must be an image.");
+      }
 
-    console.log("HEX MUSIC database connected.");
+      coverPath =
+        currentUser.id + "/" + unique + "-" + safeName(coverFile);
+
+      const {error:coverError} = await HEX_DB
+        .storage
+        .from("hex-covers")
+        .upload(coverPath,coverFile,{
+          contentType:coverFile.type,
+          upsert:false
+        });
+
+      if(coverError) throw coverError;
+    }
+
+    const {error:insertError} = await HEX_DB
+      .from("tracks")
+      .insert({
+        artist_id:currentUser.id,
+        title,
+        genre,
+        audio_path:audioPath,
+        cover_path:coverPath,
+        status:"pending"
+      });
+
+    if(insertError) throw insertError;
+
+    $("uploadTitle").value = "";
+    $("uploadAudio").value = "";
+    $("uploadCover").value = "";
+
+    notify("Upload submitted for founder approval.");
+
+    await loadArtistUploads();
 
   }catch(error){
-    console.error("Database startup failed:",error);
-
-    document.getElementById("storageStatus").textContent =
-      "STORAGE ERROR";
-
-    alert(
-      "HEX MUSIC could not open local storage. " +
-      "Please check your browser settings."
-    );
+    console.error(error);
+    notify("Upload failed: "+error.message);
   }
 }
 
-/* START APPLICATION */
+/* ---------- ARTIST TRACKS ---------- */
 
-startHexMusic();
+async function loadArtistUploads(){
+  if(!currentUser) return;
+
+  const {data,error} = await HEX_DB
+    .from("tracks")
+    .select("id,title,genre,status,created_at")
+    .eq("artist_id",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if(error){
+    $("artistUploads").innerHTML =
+      "<p>Unable to load uploads: "+
+      escapeHTML(error.message)+"</p>";
+    return;
+  }
+
+  $("artistUploads").innerHTML = data.length
+    ? data.map(track=>`
+      <div class="track-card">
+        <div class="track-info">
+          <strong>${escapeHTML(track.title)}</strong>
+          <p>${escapeHTML(track.genre || "Uncategorized")}</p>
+          <small>${escapeHTML(track.status)}</small>
+        </div>
+      </div>
+    `).join("")
+    : "<p>You have not uploaded any tracks yet.</p>";
+}
+
+/* ---------- ARTIST ANALYTICS ---------- */
+
+async function loadArtistAnalytics(){
+  if(!currentUser) return;
+
+  const {data,error} = await HEX_DB
+    .from("hex_artist_analytics")
+    .select("*");
+
+  if(error){
+    console.error("Artist analytics:",error.message);
+    return;
+  }
+
+  const stats = (data || []).filter(row=>
+    String(row.artist_id || row.id) === String(currentUser.id)
+  );
+
+  $("artistUploads").dataset.analytics =
+    JSON.stringify(stats);
+}
+
+/* ---------- FOUNDER DASHBOARD ---------- */
+
+async function loadFounderDashboard(){
+  if(currentProfile?.role !== "founder") return;
+
+  const [tracksResult,profilesResult] = await Promise.all([
+    HEX_DB.from("tracks")
+      .select("id,status",{count:"exact",head:true}),
+
+    HEX_DB.from("profiles")
+      .select("id,status",{count:"exact",head:true})
+  ]);
+
+  $("founderStats").innerHTML = `
+    <div class="track-card">
+      <strong>${formatNumber(tracksResult.count || 0)}</strong>
+      <p>Total tracks</p>
+    </div>
+    <div class="track-card">
+      <strong>${formatNumber(profilesResult.count || 0)}</strong>
+      <p>Total profiles</p>
+    </div>
+  `;
+
+  await loadArtistRequests();
+  await loadApprovalQueue();
+}
+
+/* ---------- ARTIST REQUESTS ---------- */
+
+async function loadArtistRequests(){
+  const {data,error} = await HEX_DB
+    .from("profiles")
+    .select("id,display_name,artist_name,bio,country,created_at")
+    .eq("role","artist")
+    .eq("status","pending")
+    .order("created_at",{ascending:true});
+
+  if(error){
+    $("artistRequests").innerHTML =
+      "<p>Could not load artist requests: "+
+      escapeHTML(error.message)+"</p>";
+    return;
+  }
+
+  $("artistRequests").innerHTML = data.length
+    ? data.map(person=>`
+      <div class="track-card">
+        <strong>${escapeHTML(
+          person.artist_name || person.display_name || "Artist"
+        )}</strong>
+        <p>${escapeHTML(person.country || "Country not provided")}</p>
+        <p>${escapeHTML(person.bio || "")}</p>
+        <button onclick="updateArtistStatus('${person.id}','approved')">
+          APPROVE
+        </button>
+        <button onclick="updateArtistStatus('${person.id}','rejected')">
+          REJECT
+        </button>
+      </div>
+    `).join("")
+    : "<p>No pending artist requests.</p>";
+}
+
+async function updateArtistStatus(id,status){
+  if(currentProfile?.role !== "founder"){
+    notify("Founder access required.");
+    return;
+  }
+
+  const {error} = await HEX_DB
+    .from("profiles")
+    .update({status})
+    .eq("id",id)
+    .eq("role","artist");
+
+  if(error){
+    notify("Could not update artist: "+error.message);
+    return;
+  }
+
+  notify("Artist status updated.");
+  await loadArtistRequests();
+}
+
+/* ---------- TRACK APPROVAL QUEUE ---------- */
+
+async function loadApprovalQueue(){
+  const {data,error} = await HEX_DB
+    .from("tracks")
+    .select("id,title,genre,artist_id,created_at")
+    .eq("status","pending")
+    .order("created_at",{ascending:true});
+
+  if(error){
+    $("approvalQueue").innerHTML =
+      "<p>Could not load tracks: "+
+      escapeHTML(error.message)+"</p>";
+    return;
+  }
+
+  $("approvalQueue").innerHTML = data.length
+    ? data.map(track=>`
+      <div class="track-card">
+        <strong>${escapeHTML(track.title)}</strong>
+        <p>${escapeHTML(track.genre || "Uncategorized")}</p>
+        <button onclick="updateTrackStatus('${track.id}','approved')">
+          PUBLISH
+        </button>
+        <button onclick="updateTrackStatus('${track.id}','rejected')">
+          REJECT
+        </button>
+      </div>
+    `).join("")
+    : "<p>No tracks waiting for approval.</p>";
+}
+
+async function updateTrackStatus(id,status){
+  if(currentProfile?.role !== "founder"){
+    notify("Founder access required.");
+    return;
+  }
+
+  const changes = {
+    status,
+    published_at:status === "approved"
+      ? new Date().toISOString()
+      : null
+  };
+
+  const {error} = await HEX_DB
+    .from("tracks")
+    .update(changes)
+    .eq("id",id)
+    .eq("status","pending");
+
+  if(error){
+    notify("Track update failed: "+error.message);
+    return;
+  }
+
+  notify(status === "approved"
+    ? "Track published."
+    : "Track rejected."
+  );
+
+  await loadApprovalQueue();
+  await loadMusic();
+}
+
+/* ---------- FINAL EVENT CONNECTIONS ---------- */
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const loginButton = document.getElementById("loginButton");
+
+  if(loginButton){
+    loginButton.addEventListener("click",signInHEX);
+  }
+
+  const logoutButton = document.getElementById("logoutButton");
+
+  if(logoutButton){
+    logoutButton.addEventListener("click",signOutHEX);
+  }
+
+  const uploadButton = document.getElementById("uploadButton");
+
+  if(uploadButton){
+    uploadButton.addEventListener("click",uploadTrack);
+  }
+});
+
+/* ---------- FINAL INITIALIZATION ---------- */
+
+async function startHEXMusic(){
+  try{
+    await refreshAccount();
+    await loadMusic();
+    await loadArtists();
+    await loadLocalMusic();
+
+    $("connectionStatus").textContent = "HEX MUSIC ONLINE";
+  }catch(error){
+    console.error(error);
+    $("connectionStatus").textContent = "CONNECTION ISSUE";
+  }
+}
+
+startHEXMusic();
 
 </script>
 
-</main>
 </body>
 </html>
